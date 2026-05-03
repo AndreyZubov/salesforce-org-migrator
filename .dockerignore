@@ -1,0 +1,15 @@
+.git
+.github
+.idea
+.vscode
+*.iml
+target/
+**/target/
+docs/
+*.md
+!README.md
+secrets/
+.env
+.env.*
+*.pem
+*.key

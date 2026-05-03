@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: salesforce-org-migrator
+  main:
+    web-application-type: none
+    banner-mode: "off"
+  datasource:
+    url: ${MIGRATOR_DB_URL:jdbc:postgresql://localhost:5432/sfmigration}
+    username: ${MIGRATOR_DB_USER:sfmigration}
+    password: ${MIGRATOR_DB_PASSWORD:sfmigration}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 200
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+logging:
+  level:
+    root: INFO
+    com.customertimes.sfmigration: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# Salesforce orgs the CLI can talk to. Override via environment variables or a
+# profile-specific application-{profile}.yml. Never commit real client IDs or
+# private keys.
+migrator:
+  orgs: []
+#  orgs:
+#    - alias: source
+#      login-url: https://login.salesforce.com
+#      client-id: ${SOURCE_CLIENT_ID:}
+#      username:  ${SOURCE_USERNAME:}
+#      private-key-path: ${SOURCE_PRIVATE_KEY_PATH:}
+#    - alias: target
+#      login-url: https://login.salesforce.com
+#      client-id: ${TARGET_CLIENT_ID:}
+#      username:  ${TARGET_USERNAME:}
+#      private-key-path: ${TARGET_PRIVATE_KEY_PATH:}

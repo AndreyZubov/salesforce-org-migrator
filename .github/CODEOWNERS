@@ -1,0 +1,19 @@
+# Default owners for everything
+*                                       @andreyzubov
+
+# Backend modules
+/migrator-core/                         @andreyzubov
+/migrator-sfdc/                         @andreyzubov
+/migrator-staging/                      @andreyzubov
+/migrator-engine/                       @andreyzubov
+/migrator-cli/                          @andreyzubov
+/migrator-app/                          @andreyzubov
+
+# Security-sensitive paths
+/migrator-auth/                         @andreyzubov
+/migrator-sfdc/                         @andreyzubov
+
+# CI / infra
+/.github/                               @andreyzubov
+/Dockerfile                             @andreyzubov
+/docker-compose.yml                     @andreyzubov

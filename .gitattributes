@@ -1,0 +1,23 @@
+# Auto-detect text files and normalize line endings on commit
+* text=auto eol=lf
+
+# Source files
+*.java text diff=java
+*.json text
+*.yml text
+*.yaml text
+*.md text diff=markdown
+*.xml text
+*.sh text eol=lf
+*.sql text
+
+# Binary files (do not diff or normalize)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.zip binary
+*.gz binary
+*.pdf binary
