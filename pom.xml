@@ -38,7 +38,7 @@
 
     <spotless.version>2.44.0</spotless.version>
     <jacoco.version>0.8.12</jacoco.version>
-    <surefire.version>3.5.2</surefire.version>
+    <surefire.version>3.5.5</surefire.version>
   </properties>
 
   <dependencyManagement>
