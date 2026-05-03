@@ -37,7 +37,7 @@
     <opencsv.version>5.9</opencsv.version>
 
     <spotless.version>2.44.0</spotless.version>
-    <jacoco.version>0.8.12</jacoco.version>
+    <jacoco.version>0.8.14</jacoco.version>
     <surefire.version>3.5.2</surefire.version>
   </properties>
 
