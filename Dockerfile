@@ -18,12 +18,12 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp -pl migrator-app -am depende
 COPY . .
 RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp -DskipTests -pl migrator-app -am package
 
-FROM eclipse-temurin:21-jre-alpine AS layered
+FROM eclipse-temurin:25-jre-alpine AS layered
 WORKDIR /layers
 COPY --from=builder /workspace/migrator-app/target/*.jar app.jar
 RUN java -Djarmode=layertools -jar app.jar extract
 
-FROM eclipse-temurin:21-jre-alpine AS runtime
+FROM eclipse-temurin:25-jre-alpine AS runtime
 RUN addgroup -S app && adduser -S -G app app
 WORKDIR /app
 COPY --from=layered /layers/dependencies/          ./
