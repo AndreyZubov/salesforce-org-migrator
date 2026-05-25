@@ -4,7 +4,7 @@
 # 2. layered — extracts Spring Boot layers for cacheable image rebuilds
 # 3. runtime — minimal JRE image
 
-FROM maven:3.9.9-eclipse-temurin-21 AS builder
+FROM maven:3.9.15-eclipse-temurin-26 AS builder
 WORKDIR /workspace
 COPY pom.xml ./
 COPY migrator-core/pom.xml     migrator-core/
